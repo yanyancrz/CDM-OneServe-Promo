@@ -18,9 +18,7 @@
 
   // "Open OneServe" buttons -> live application URL
   document.querySelectorAll("[data-open-app]").forEach(function (el) {
-    el.setAttribute("href", APP_URL);
-    el.setAttribute("target", "_blank");
-    el.setAttribute("rel", "noopener");
+    if (app.url) el.setAttribute("href", app.url);
   });
 
   // Per-service links
