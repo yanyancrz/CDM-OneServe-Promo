@@ -771,7 +771,7 @@ p, h1, h2, h3, h4, li, a, span, summary{ overflow-wrap:break-word; }
 .servy-launcher>span:last-child{position:absolute;bottom:-4px;left:50%;padding:0;background:transparent;text-shadow:0 1px 3px #fff;transform:translateX(-50%);white-space:nowrap}
 .servy-avatar{position:relative;display:block;width:clamp(288px,24vw,384px);height:clamp(288px,24vw,384px);flex-shrink:0}
 .servy-avatar model-viewer{width:100%;height:100%;border:0;border-radius:0;background:transparent;--poster-color:transparent}
-.servy-model{filter:drop-shadow(0 3px 4px rgb(0 0 0 / 16%))}
+.servy-model{background:transparent!important;background-color:transparent!important;border:0!important;box-shadow:none!important;filter:none!important;--poster-color:transparent}
 .servy-wave-badge{position:absolute;top:2px;right:1px;width:31px;height:35px;transform-origin:50% 86%;animation:servy-wave 1.2s ease-in-out infinite}
 .servy-wave-badge svg{display:block;width:100%;height:100%;overflow:visible}
 @keyframes servy-wave{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(18deg)}40%,80%{transform:rotate(-12deg)}}
