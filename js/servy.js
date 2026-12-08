@@ -7,6 +7,7 @@
   var form = document.getElementById("servyForm");
   var input = document.getElementById("servyInput");
   var suggestions = document.getElementById("servySuggestions");
+  var closeTimer = null;
   if (!launcher || !panel || !messages || !form) return;
 
   function addMessage(text, who) {
@@ -39,6 +40,9 @@
   }
 
   function openChat() {
+    if (closeTimer) window.clearTimeout(closeTimer);
+    panel.classList.remove("is-closing");
+    launcher.hidden = true;
     panel.hidden = false;
     launcher.setAttribute("aria-expanded", "true");
     if (!messages.childElementCount) {
@@ -47,10 +51,24 @@
     input.focus();
   }
 
-  function closeChat() {
+  function finishClose() {
+    if (closeTimer) window.clearTimeout(closeTimer);
+    closeTimer = null;
     panel.hidden = true;
-    launcher.setAttribute("aria-expanded", "false");
+    panel.classList.remove("is-closing");
+    launcher.hidden = false;
     launcher.focus();
+  }
+
+  function closeChat() {
+    if (panel.hidden || panel.classList.contains("is-closing")) return;
+    launcher.setAttribute("aria-expanded", "false");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishClose();
+      return;
+    }
+    panel.classList.add("is-closing");
+    closeTimer = window.setTimeout(finishClose, 190);
   }
 
   function ask(raw) {
@@ -63,6 +81,9 @@
 
   launcher.addEventListener("click", openChat);
   close.addEventListener("click", closeChat);
+  panel.addEventListener("animationend", function (event) {
+    if (event.target === panel && panel.classList.contains("is-closing")) finishClose();
+  });
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && !panel.hidden) closeChat();
   });
