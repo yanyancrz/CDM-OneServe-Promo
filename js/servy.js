@@ -1,0 +1,77 @@
+(function () {
+  "use strict";
+  var launcher = document.getElementById("servyLauncher");
+  var panel = document.getElementById("servyChat");
+  var close = document.getElementById("servyClose");
+  var messages = document.getElementById("servyMessages");
+  var form = document.getElementById("servyForm");
+  var input = document.getElementById("servyInput");
+  var suggestions = document.getElementById("servySuggestions");
+  if (!launcher || !panel || !messages || !form) return;
+
+  function addMessage(text, who) {
+    var item = document.createElement("p");
+    item.className = "servy-message" + (who === "user" ? " user" : "");
+    item.textContent = text;
+    messages.appendChild(item);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function answer(raw) {
+    var question = raw.toLowerCase();
+    if (/install|download|home screen|home-screen|add to home|apk|app icon/.test(question)) {
+      if (/iphone|ipad|ios|safari/.test(question)) {
+        return "On iPhone or iPad, open the official OneServe link in Safari. Tap Share, choose Add to Home Screen, then tap Add.";
+      }
+      if (/android|chrome/.test(question)) {
+        return "On Android, open the official OneServe link in Chrome and let it load. Tap Install App if prompted, or open Chrome's three-dot menu and choose Install app or Add to Home screen.";
+      }
+      return "On iPhone or iPad, use Safari: tap Share, then Add to Home Screen. On Android, use Chrome and choose Install app or Add to Home screen. Start from the official OneServe link and wait for it to load first.";
+    }
+    if (/login|log in|sign.?in|password|account|credentials|register/.test(question)) {
+      return "After opening OneServe, sign in with your OneServe account. If you just registered, check your inbox and Spam/Junk folder for login details. For account access help, contact the CDM OneServe administrator through campus channels. Never share your password in this chat.";
+    }
+    if (/where|link|open oneserve/.test(question)) {
+      var url = (window.ONESERVE_CONFIG && window.ONESERVE_CONFIG.app && window.ONESERVE_CONFIG.app.url) || "https://portal.cdmconnect.online/";
+      return "Open the official OneServe app here: " + url;
+    }
+    return "I can help with installing OneServe on Android or iPhone/iPad, and basic sign-in steps. Try ‘How do I install OneServe?’ or ‘How do I sign in?’";
+  }
+
+  function openChat() {
+    panel.hidden = false;
+    launcher.setAttribute("aria-expanded", "true");
+    if (!messages.childElementCount) {
+      addMessage("Hi! I'm Servy. Ask me how to install OneServe or sign in. I can share setup steps, but can't access accounts or reset passwords.", "bot");
+    }
+    input.focus();
+  }
+
+  function closeChat() {
+    panel.hidden = true;
+    launcher.setAttribute("aria-expanded", "false");
+    launcher.focus();
+  }
+
+  function ask(raw) {
+    var question = (raw || "").trim();
+    if (!question) return;
+    addMessage(question, "user");
+    addMessage(answer(question), "bot");
+    input.value = "";
+  }
+
+  launcher.addEventListener("click", openChat);
+  close.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !panel.hidden) closeChat();
+  });
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    ask(input.value);
+  });
+  suggestions.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-servy-ask]");
+    if (button) ask(button.getAttribute("data-servy-ask"));
+  });
+})();

@@ -627,11 +627,34 @@
     </div>
 </footer>
 
+<!-- Servy help chat -->
+<section class="servy-chat" id="servyChat" aria-label="Servy OneServe help" hidden>
+    <header class="servy-chat-head">
+        <div><strong>Servy</strong><span>OneServe quick help</span></div>
+        <button type="button" id="servyClose" aria-label="Close Servy chat">&times;</button>
+    </header>
+    <div class="servy-messages" id="servyMessages" role="log" aria-live="polite"></div>
+    <div class="servy-suggestions" id="servySuggestions">
+        <button type="button" data-servy-ask="How do I install OneServe?">How to install?</button>
+        <button type="button" data-servy-ask="How do I sign in?">How to sign in?</button>
+    </div>
+    <form class="servy-form" id="servyForm">
+        <label class="sr-only" for="servyInput">Ask Servy</label>
+        <input id="servyInput" maxlength="240" autocomplete="off" placeholder="Ask about installing or signing in">
+        <button type="submit" aria-label="Send question">Send</button>
+    </form>
+</section>
+<button class="servy-launcher" id="servyLauncher" type="button" aria-label="Ask Servy about OneServe" aria-expanded="false" aria-controls="servyChat">
+    <model-viewer src="assets/images/krea-c9a8d63e-4657-4084-9516-62adce2235d7.glb" alt="" aria-hidden="true" auto-rotate rotation-per-second="18deg" camera-orbit="0deg 75deg 110%" interaction-prompt="none" shadow-intensity="0.5"></model-viewer>
+    <span>Ask Servy</span>
+</button>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
 <!-- Back to top -->
 <button class="back-to-top" id="backToTop" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
 </button>
 
+<script src="js/servy.js"></script>
 <script src="js/config.js"></script>
 <script src="js/script.js?v=20261122a"></script>
 </body>
