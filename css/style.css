@@ -381,26 +381,15 @@ p, h1, h2, h3, h4, li, a, span, summary{ overflow-wrap:break-word; }
 .about-card-logo{ width:42px; height:42px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--secondary)); flex-shrink:0; }
 .about-card-head strong{ display:block; color:var(--ink); }
 .about-card-head small{ color:var(--gray-soft); font-size:.78rem; }
-.about-rows{ display:flex; flex-direction:column; gap:.9rem; }
-.about-row{ display:flex; align-items:center; gap:.7rem; background:var(--light); border-radius:12px; padding:.7rem .8rem; }
-.about-dot{ width:28px; height:28px; border-radius:9px; flex-shrink:0; }
-.about-dot.g{ background:rgba(16,106,46,.16); }
-.about-dot.y{ background:rgba(244,211,94,.4); }
-.about-bar{ height:9px; border-radius:6px; background:#DCE3DF; }
-.about-card-float{
-    background:#fff; border-radius:14px; padding:.65rem .75rem; box-shadow:var(--shadow);
-    display:flex; align-items:center; gap:.5rem; border:1px solid var(--line);
-    animation:service-float 6s ease-in-out infinite;
-}
-.about-card-float strong{ display:block; font-size:.85rem; line-height:1.25; color:var(--ink); }
-.about-card-float small{ display:block; font-size:.7rem; line-height:1.3; margin-top:.2rem; color:var(--gray); }
+.about-service-list{ display:grid; gap:.65rem; }
+.about-service-row{ display:flex; align-items:center; gap:.75rem; min-width:0; padding:.62rem .72rem; border:1px solid rgba(16,106,46,.07); border-radius:12px; background:var(--light); }
+.about-service-row strong{ display:block; color:var(--ink); font-size:.86rem; line-height:1.25; }
+.about-service-row small{ display:block; margin-top:.16rem; color:var(--gray); font-size:.72rem; line-height:1.3; }
 .about-badge-ico{ width:32px; height:32px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
 .about-badge-ico.g{ background:rgba(16,106,46,.12); color:var(--primary); }
 .about-badge-ico.r{ background:rgba(220,38,38,.10); color:#b91c1c; }
 .about-badge-ico.y{ background:rgba(244,211,94,.32); color:#785b09; }
 .about-badge-ico.b{ background:#e9efff; color:#3358a6; }
-.about-card-float:nth-of-type(odd){ animation-delay:-3s; }
-@keyframes service-float{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-6px); } }
 .about-glow{ position:absolute; inset:12% 8% -8%; background:radial-gradient(closest-side,rgba(16,106,46,.18),transparent); filter:blur(20px); z-index:-1; }
 
 /* ============================ SERVICES ============================ */
@@ -760,7 +749,7 @@ p, h1, h2, h3, h4, li, a, span, summary{ overflow-wrap:break-word; }
     html{ scroll-behavior:auto; }
     *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
     [data-animate], [data-reveal]{ opacity:1 !important; transform:none !important; }
-    .float-1,.float-2,.about-card-float,.browser-install,.cta-ring{ animation:none !important; }
+    .float-1,.float-2,.browser-install,.cta-ring{ animation:none !important; }
     .service-card:hover, .service-card:focus-within{ translate:none; }
     .back-to-top{ transition:none; }
 }
