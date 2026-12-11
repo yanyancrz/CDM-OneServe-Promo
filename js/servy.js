@@ -7,8 +7,28 @@
   var form = document.getElementById("servyForm");
   var input = document.getElementById("servyInput");
   var suggestions = document.getElementById("servySuggestions");
+  var prompt = launcher && launcher.querySelector(".servy-prompt");
+  var model = launcher && launcher.querySelector("model-viewer");
   var closeTimer = null;
+  var promptTimer = null;
   if (!launcher || !panel || !messages || !form) return;
+
+  function showPromptOnWave() {
+    if (!prompt || launcher.hidden) return;
+    if (promptTimer) window.clearTimeout(promptTimer);
+    prompt.classList.add("is-visible");
+    promptTimer = window.setTimeout(function () {
+      prompt.classList.remove("is-visible");
+      promptTimer = null;
+    }, 1500);
+  }
+
+  if (model && prompt) {
+    var promptForWave = function () { window.setTimeout(showPromptOnWave, 300); };
+    if (model.loaded) promptForWave();
+    else model.addEventListener("load", promptForWave, { once: true });
+    model.addEventListener("loop", promptForWave);
+  }
 
   function addMessage(text, who) {
     var item = document.createElement("p");
@@ -41,6 +61,8 @@
 
   function openChat() {
     if (closeTimer) window.clearTimeout(closeTimer);
+    if (promptTimer) window.clearTimeout(promptTimer);
+    if (prompt) prompt.classList.remove("is-visible");
     panel.classList.remove("is-closing");
     launcher.hidden = true;
     panel.hidden = false;
