@@ -11,6 +11,8 @@
   var model = launcher && launcher.querySelector("model-viewer");
   var closeTimer = null;
   var promptTimer = null;
+  var nextPromptTimer = null;
+  var waveWaitHandler = null;
   if (!launcher || !panel || !messages || !form) return;
 
   function showPromptOnWave() {
@@ -23,11 +25,42 @@
     }, 1500);
   }
 
+  function clearScheduledPrompt() {
+    if (nextPromptTimer) window.clearTimeout(nextPromptTimer);
+    nextPromptTimer = null;
+    if (model && waveWaitHandler) model.removeEventListener("loop", waveWaitHandler);
+    waveWaitHandler = null;
+  }
+
+  function showPromptOnNextWave() {
+    nextPromptTimer = null;
+    if (!prompt || !model || launcher.hidden) return;
+
+    var duration = model.duration || 4;
+    var phase = ((model.currentTime % duration) + duration) % duration;
+    if (phase > 2.6) {
+      waveWaitHandler = function () {
+        waveWaitHandler = null;
+        nextPromptTimer = window.setTimeout(showPromptOnNextWave, 300);
+      };
+      model.addEventListener("loop", waveWaitHandler, { once: true });
+      return;
+    }
+    if (phase < 0.25) {
+      nextPromptTimer = window.setTimeout(showPromptOnNextWave, (0.3 - phase) * 1000);
+      return;
+    }
+
+    showPromptOnWave();
+    nextPromptTimer = window.setTimeout(showPromptOnNextWave, 30000);
+  }
+
   if (model && prompt) {
-    var promptForWave = function () { window.setTimeout(showPromptOnWave, 300); };
-    if (model.loaded) promptForWave();
-    else model.addEventListener("load", promptForWave, { once: true });
-    model.addEventListener("loop", promptForWave);
+    var beginPromptCycle = function () {
+      nextPromptTimer = window.setTimeout(showPromptOnNextWave, 300);
+    };
+    if (model.loaded) beginPromptCycle();
+    else model.addEventListener("load", beginPromptCycle, { once: true });
   }
 
   function addMessage(text, who) {
@@ -61,6 +94,7 @@
 
   function openChat() {
     if (closeTimer) window.clearTimeout(closeTimer);
+    clearScheduledPrompt();
     if (promptTimer) window.clearTimeout(promptTimer);
     if (prompt) prompt.classList.remove("is-visible");
     panel.classList.remove("is-closing");
@@ -79,6 +113,7 @@
     panel.hidden = true;
     panel.classList.remove("is-closing");
     launcher.hidden = false;
+    if (model && prompt) nextPromptTimer = window.setTimeout(showPromptOnNextWave, 30000);
     launcher.focus();
   }
 
