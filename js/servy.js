@@ -22,7 +22,7 @@
     promptTimer = window.setTimeout(function () {
       prompt.classList.remove("is-visible");
       promptTimer = null;
-    }, 1500);
+    }, 3000);
   }
 
   function clearScheduledPrompt() {
