@@ -257,16 +257,13 @@
      9. Update notice alert on page load
      ------------------------------------------------------------------ */
   (function () {
-    var dismissed = localStorage.getItem("oneserveUpdateDismissed");
-    if (!dismissed) {
-      setTimeout(function () {
-        var msg =
-          "New updates on the student side!\n\n" +
-          "We’ve refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.\n\n" +
-          "Install CDM OneServe from the link above to try it.";
-        alert(msg);
-      }, 500);
-    }
+    setTimeout(function () {
+      var msg =
+        "New updates on the student side!\n\n" +
+        "We’ve refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.\n\n" +
+        "Install CDM OneServe from the link above to try it.";
+      alert(msg);
+    }, 500);
   })();
 
   /* ------------------------------------------------------------------
