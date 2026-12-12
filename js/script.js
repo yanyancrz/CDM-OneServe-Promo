@@ -260,4 +260,19 @@
     if (!a.getAttribute("rel")) a.setAttribute("rel", "noopener");
   });
 
+  /* ------------------------------------------------------------------
+     10. Update notice dismiss (localStorage)
+     ------------------------------------------------------------------ */
+  var updateNotice = document.getElementById("updateNotice");
+  var updateNoticeClose = document.getElementById("updateNoticeClose");
+  if (updateNotice && updateNoticeClose) {
+    if (localStorage.getItem("oneserveUpdateDismissed") === "true") {
+      updateNotice.style.display = "none";
+    }
+    updateNoticeClose.addEventListener("click", function () {
+      localStorage.setItem("oneserveUpdateDismissed", "true");
+      updateNotice.style.display = "none";
+    });
+  }
+
 })();

@@ -780,3 +780,59 @@ p, h1, h2, h3, h4, li, a, span, summary{ overflow-wrap:break-word; }
 @media(max-width:600px){.servy-launcher{right:14px;bottom:calc(76px + env(safe-area-inset-bottom));width:90px;height:90px}.servy-avatar{width:90px;height:90px}.servy-prompt{right:78%;bottom:56%;max-width:calc(100vw - 90px);padding:9px 12px;font-size:.77rem}.servy-prompt:after{right:-6px;bottom:10px}.servy-chat{right:12px;bottom:12px;width:calc(100vw - 24px);height:min(440px,calc(100dvh - 24px));border-radius:19px;transform-origin:bottom right}.servy-chat-head{min-height:64px;padding:11px 13px}.servy-messages{padding:15px 13px}.servy-suggestions{padding:9px 11px}.servy-form{gap:8px;padding:10px 11px calc(10px + env(safe-area-inset-bottom))}}
 @media(prefers-reduced-motion:reduce){.servy-chat:not([hidden]),.servy-chat.is-closing,.servy-prompt.is-visible{animation:none}.servy-launcher,#servyClose,.servy-suggestions button,.servy-form input,.servy-form button,.servy-prompt{transition:none}.servy-messages{scroll-behavior:auto}}
 
+/* ===================== UPDATE NOTICE ===================== */
+.update-notice{
+    position:sticky;
+    top:var(--nav-h, 72px);
+    z-index:60;
+    width:100%;
+    background:#fef3e2;
+    border-bottom:1px solid #fdcc8c;
+    color:#7c3a0e;
+    font-size:.875rem;
+    line-height:1.5;
+    animation:updateNoticeSlide .4s ease-out both;
+}
+@keyframes updateNoticeSlide{
+    from{opacity:0;transform:translateY(-10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+.update-notice-content{
+    max-width:var(--container-width, 1200px);
+    margin:0 auto;
+    padding:10px 1rem;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+.update-notice-icon{
+    font-size:1.25rem;
+    flex-shrink:0;
+}
+.update-notice-text strong{
+    display:block;
+    font:700 .95rem "Plus Jakarta Sans",sans-serif;
+    color:#7c3a0e;
+}
+.update-notice-text p{
+    margin:0;
+    font-size:.825rem;
+    color:#9a4710;
+}
+.update-notice-close{
+    background:none;
+    border:none;
+    color:#7c3a0e;
+    font-size:1.5rem;
+    line-height:1;
+    padding:0 6px;
+    cursor:pointer;
+    opacity:.7;
+    transition:opacity .2s ease;
+    margin-left:auto;
+}
+.update-notice-close:hover{
+    opacity:1;
+    color:#b45309;
+}
+
