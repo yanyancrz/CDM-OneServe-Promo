@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "index.html",
+      "use": "@vercel/static-html"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/((?!_vercel|assets/).*)",
+      "dest": "index.html"
+    }
+  ]
+}
