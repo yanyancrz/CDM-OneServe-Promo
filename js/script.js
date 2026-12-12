@@ -254,16 +254,24 @@
   });
 
   /* ------------------------------------------------------------------
-     9. Update notice alert on page load
+     9. Update notice alert on page load (reappears every 10 days)
      ------------------------------------------------------------------ */
   (function () {
-    setTimeout(function () {
-      var msg =
-        "New updates on the student side!\n\n" +
-        "We’ve refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.\n\n" +
-        "Install CDM OneServe from the link above to try it.";
-      alert(msg);
-    }, 500);
+    var dismissedAt = localStorage.getItem("oneserveUpdateDismissedAt");
+    var now = Date.now();
+    var TEN_DAYS = 10 * 24 * 60 * 60 * 1000;
+
+    if (!dismissedAt || now - parseInt(dismissedAt, 10) > TEN_DAYS) {
+      setTimeout(function () {
+        var msg =
+          "New updates on the student side!\n\n" +
+          "We’ve refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.\n\n" +
+          "Install CDM OneServe from the link above to try it.";
+        if (alert(msg)) {
+          localStorage.setItem("oneserveUpdateDismissedAt", String(now));
+        }
+      }, 500);
+    }
   })();
 
   /* ------------------------------------------------------------------
