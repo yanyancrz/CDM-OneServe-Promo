@@ -3,12 +3,12 @@
   "builds": [
     {
       "src": "index.html",
-      "use": "@vercel/static-html"
+      "use": "@vercel/static"
     }
   ],
   "routes": [
     {
-      "src": "/((?!_vercel|assets/).*)",
+      "src": "/(.*)",
       "dest": "index.html"
     }
   ]
