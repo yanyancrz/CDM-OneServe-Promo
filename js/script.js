@@ -254,14 +254,14 @@
   });
 
   /* ------------------------------------------------------------------
-     9. Update notice alert on page load (reappears every 10 days)
+     9. Update notice alert on page load (reappears every day)
      ------------------------------------------------------------------ */
   (function () {
     var dismissedAt = localStorage.getItem("oneserveUpdateDismissedAt");
     var now = Date.now();
-    var TEN_DAYS = 10 * 24 * 60 * 60 * 1000;
+    var ONE_DAY = 24 * 60 * 60 * 1000;
 
-    if (!dismissedAt || now - parseInt(dismissedAt, 10) > TEN_DAYS) {
+    if (!dismissedAt || now - parseInt(dismissedAt, 10) > ONE_DAY) {
       setTimeout(function () {
         var msg =
           "New updates on the student side!\n\n" +
