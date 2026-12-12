@@ -10,7 +10,7 @@
   var cfg = window.ONESERVE_CONFIG || {};
   var app = cfg.app || {};
   var APP_URL = app.url || "#";
-  var prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var prefersReduced = window.matchMedia("(prefers-reduce-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------
      1. Apply centralized configuration to the DOM
@@ -176,85 +176,7 @@
   }
 
   /* ------------------------------------------------------------------
-     6. Installation tabs
-     ------------------------------------------------------------------ */
-  var tabButtons = document.querySelectorAll(".tab-btn");
-  var tabPanels = document.querySelectorAll(".tab-panel");
-  function activateTab(btn) {
-    var target = btn.getAttribute("data-tab");
-    tabButtons.forEach(function (b) {
-      var on = b === btn;
-      b.classList.toggle("active", on);
-      b.setAttribute("aria-selected", on ? "true" : "false");
-    });
-    tabPanels.forEach(function (p) {
-      var on = p.id === "panel-" + target;
-      p.classList.toggle("active", on);
-      if (on) { p.removeAttribute("hidden"); }
-      else { p.setAttribute("hidden", ""); }
-    });
-  }
-  tabButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () { activateTab(btn); });
-    btn.addEventListener("keydown", function (e) {
-      var i = Array.prototype.indexOf.call(tabButtons, btn);
-      if (e.key === "ArrowRight") { e.preventDefault(); var n = tabButtons[(i + 1) % tabButtons.length]; n.focus(); activateTab(n); }
-      if (e.key === "ArrowLeft") { e.preventDefault(); var p = tabButtons[(i - 1 + tabButtons.length) % tabButtons.length]; p.focus(); activateTab(p); }
-    });
-  });
-
-  /* ------------------------------------------------------------------
-     7. FAQ accordion (smooth, accessible)
-     ------------------------------------------------------------------ */
-  var faqItems = document.querySelectorAll(".faq-item");
-  faqItems.forEach(function (item) {
-    var btn = item.querySelector(".faq-question");
-    var answer = item.querySelector(".faq-answer");
-    if (!btn || !answer) return;
-
-    btn.addEventListener("click", function () {
-      var isOpen = btn.getAttribute("aria-expanded") === "true";
-
-      // Close siblings
-      faqItems.forEach(function (other) {
-        if (other === item) return;
-        var ob = other.querySelector(".faq-question");
-        var oa = other.querySelector(".faq-answer");
-        if (ob && oa) { ob.setAttribute("aria-expanded", "false"); oa.style.maxHeight = null; }
-      });
-
-      if (isOpen) {
-        btn.setAttribute("aria-expanded", "false");
-        answer.style.maxHeight = null;
-      } else {
-        btn.setAttribute("aria-expanded", "true");
-        answer.style.maxHeight = answer.scrollHeight + "px";
-      }
-    });
-  });
-
-  // Keep open FAQ height correct on resize
-  window.addEventListener("resize", function () {
-    document.querySelectorAll('.faq-question[aria-expanded="true"]').forEach(function (btn) {
-      var answer = btn.parentNode.querySelector(".faq-answer");
-      if (answer) answer.style.maxHeight = answer.scrollHeight + "px";
-    });
-  });
-
-  /* ------------------------------------------------------------------
-     8. Troubleshooting: keep only one open at a time
-     ------------------------------------------------------------------ */
-  var tsItems = document.querySelectorAll(".ts-item");
-  tsItems.forEach(function (d) {
-    d.addEventListener("toggle", function () {
-      if (d.open) {
-        tsItems.forEach(function (o) { if (o !== d) o.open = false; });
-      }
-    });
-  });
-
-  /* ------------------------------------------------------------------
-     9. Update notice alert on page load (reappears every day)
+     5. Update notice alert on page load (reappears every day after dismiss)
      ------------------------------------------------------------------ */
   (function () {
     var dismissedAt = localStorage.getItem("oneserveUpdateDismissedAt");
@@ -262,20 +184,82 @@
     var ONE_DAY = 24 * 60 * 60 * 1000;
 
     if (!dismissedAt || now - parseInt(dismissedAt, 10) > ONE_DAY) {
-      setTimeout(function () {
-        var msg =
-          "New updates on the student side!\n\n" +
-          "We’ve refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.\n\n" +
-          "Install CDM OneServe from the link above to try it.";
-        if (alert(msg)) {
+      // Create custom modal instead of native alert
+      var modal = document.createElement("div");
+      modal.id = "updateModal";
+      modal.style.position = "fixed";
+      modal.style.zIndex = "9999";
+      modal.style.left = "0";
+      modal.style.top = "0";
+      modal.style.width = "100%";
+      modal.style.height = "100%";
+      modal.style.background = "rgba(0,0,0,0.8)";
+      modal.style.display = "flex";
+      modal.style.alignItems = "center";
+      modal.style.justifyContent = "center";
+      modal.style.padding = "20px";
+
+      var modalContent = document.createElement("div");
+      modalContent.style.background = "#fef3e2";
+      modalContent.style.border = "1px solid #fdcc8c";
+      modalContent.style.borderRadius = "8px";
+      modalContent.style.padding = "30px 40px";
+      modalContent.style.maxWidth = "400px";
+      modalContent.style.textAlign = "center";
+      modalContent.style.color = "#7c3a0e";
+
+      var closeBtn = document.createElement("span");
+      closeBtn.style.cssText = "position:absolute; top:10px; right:15px; font-size:1.5rem; cursor:pointer; color:#7c3a0e;";
+      closeBtn.innerHTML = "×";
+
+      var icon = document.createElement("span");
+      icon.style.cssText = "font-size:2rem; display:block; margin-bottom:15px;";
+      icon.innerHTML = "🔔";
+
+      var title = document.createElement("h3");
+      title.style.cssText = "font:700 1.25rem 'Plus Jakarta Sans',sans-serif; color:#7c3a0e; margin-bottom:10px;";
+      title.innerHTML = "New updates on the student side!";
+
+      var text = document.createElement("p");
+      text.style.cssText = "font-size:.875rem; line-height:1.5; margin:0; color:#9a4710;";
+      text.innerHTML = "We've refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.";
+
+      var installLink = document.createElement("a");
+      installLink.style.cssText = "display:inline-block; margin-top:20px; font:700 .95rem 'Plus Jakarta Sans',sans-serif; color:#106A2E; text-decoration:none;";
+      installLink.href = "https://www.cdmconnect.online/pwa-install";
+      installLink.innerHTML = "Install CDM OneServe";
+
+      modalContent.appendChild(closeBtn);
+      modalContent.appendChild(icon);
+      modalContent.appendChild(title);
+      modalContent.appendChild(text);
+      modalContent.appendChild(installLink);
+      modal.appendChild(modalContent);
+      document.body.appendChild(modal);
+
+      // Close on close button click
+      closeBtn.addEventListener("click", function () {
+        document.body.removeChild(modal);
+        localStorage.setItem("oneserveUpdateDismissedAt", String(now));
+      });
+
+      // Close on outside click
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) {
+          document.body.removeChild(modal);
           localStorage.setItem("oneserveUpdateDismissedAt", String(now));
         }
-      }, 500);
+      });
+
+      // Focus trap (optional - simplified)
+      setTimeout(function () {
+        modal.style.display = "flex";
+      }, 100);
     }
   })();
 
   /* ------------------------------------------------------------------
-     10. External link safety
+     6. External link safety
      ------------------------------------------------------------------ */
   document.querySelectorAll('a[target="_blank"]').forEach(function (a) {
     if (!a.getAttribute("rel")) a.setAttribute("rel", "noopener");
