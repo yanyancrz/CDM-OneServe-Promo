@@ -176,86 +176,52 @@
   }
 
   /* ------------------------------------------------------------------
-     5. Update notice alert on page load (reappears every day after dismiss)
+     5. Update notice alert on page load (always shows designed modal)
      ------------------------------------------------------------------ */
   (function () {
-    var dismissedAt = localStorage.getItem("oneserveUpdateDismissedAt");
-    var now = Date.now();
-    var ONE_DAY = 24 * 60 * 60 * 1000;
-
-    if (!dismissedAt || now - parseInt(dismissedAt, 10) > ONE_DAY) {
-      // Create custom modal instead of native alert
-      var modal = document.createElement("div");
-      modal.id = "updateModal";
-      modal.style.position = "fixed";
-      modal.style.zIndex = "9999";
-      modal.style.left = "0";
-      modal.style.top = "0";
-      modal.style.width = "100%";
-      modal.style.height = "100%";
-      modal.style.background = "rgba(0,0,0,0.8)";
-      modal.style.display = "flex";
-      modal.style.alignItems = "center";
-      modal.style.justifyContent = "center";
-      modal.style.padding = "20px";
-
-      var modalContent = document.createElement("div");
-      modalContent.style.background = "#fef3e2";
-      modalContent.style.border = "1px solid #fdcc8c";
-      modalContent.style.borderRadius = "8px";
-      modalContent.style.padding = "30px 40px";
-      modalContent.style.maxWidth = "400px";
-      modalContent.style.textAlign = "center";
-      modalContent.style.color = "#7c3a0e";
-
-      var closeBtn = document.createElement("span");
-      closeBtn.style.cssText = "position:absolute; top:10px; right:15px; font-size:1.5rem; cursor:pointer; color:#7c3a0e;";
-      closeBtn.innerHTML = "×";
-
-      var icon = document.createElement("span");
-      icon.style.cssText = "font-size:2rem; display:block; margin-bottom:15px;";
-      icon.innerHTML = "🔔";
-
-      var title = document.createElement("h3");
-      title.style.cssText = "font:700 1.25rem 'Plus Jakarta Sans',sans-serif; color:#7c3a0e; margin-bottom:10px;";
-      title.innerHTML = "New updates on the student side!";
-
-      var text = document.createElement("p");
-      text.style.cssText = "font-size:.875rem; line-height:1.5; margin:0; color:#9a4710;";
-      text.innerHTML = "We've refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.";
-
-      var installLink = document.createElement("a");
-      installLink.style.cssText = "display:inline-block; margin-top:20px; font:700 .95rem 'Plus Jakarta Sans',sans-serif; color:#106A2E; text-decoration:none;";
-      installLink.href = "https://www.cdmconnect.online/pwa-install";
-      installLink.innerHTML = "Install CDM OneServe";
-
-      modalContent.appendChild(closeBtn);
-      modalContent.appendChild(icon);
-      modalContent.appendChild(title);
-      modalContent.appendChild(text);
-      modalContent.appendChild(installLink);
-      modal.appendChild(modalContent);
-      document.body.appendChild(modal);
-
-      // Close on close button click
-      closeBtn.addEventListener("click", function () {
-        document.body.removeChild(modal);
-        localStorage.setItem("oneserveUpdateDismissedAt", String(now));
-      });
-
-      // Close on outside click
-      modal.addEventListener("click", function (e) {
-        if (e.target === modal) {
-          document.body.removeChild(modal);
-          localStorage.setItem("oneserveUpdateDismissedAt", String(now));
-        }
-      });
-
-      // Focus trap (optional - simplified)
-      setTimeout(function () {
-        modal.style.display = "flex";
-      }, 100);
-    }
+    // Create custom modal
+    var modal = document.createElement("div");
+    modal.id = "updateModal";
+    modal.style.cssText = "position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;padding:20px";
+    var modalContent = document.createElement("div");
+    modalContent.style.cssText = "background:#fef3e2;border:1px solid #fdcc8c;border-radius:8px;padding:30px 40px;max-width:400px;text-align:center;color:#7c3a0e";
+    var closeBtn = document.createElement("span");
+    closeBtn.style.cssText = "position:absolute;top:10px;right:15px;font-size:1.5rem;cursor:pointer;color:#7c3a0e";
+    closeBtn.innerHTML = "×";
+    var icon = document.createElement("span");
+    icon.style.cssText = "font-size:2rem;display:block;margin-bottom:15px";
+    icon.innerHTML = "🔔";
+    var title = document.createElement("h3");
+    title.style.cssText = "font:700 1.25rem 'Plus Jakarta Sans',sans-serif;color:#7c3a0e;margin-bottom:10px";
+    title.innerHTML = "New updates on the student side!";
+    var text = document.createElement("p");
+    text.style.cssText = "font-size:.875rem;line-height:1.5;margin:0;color:#9a4710";
+    text.innerHTML = "We've refreshed the UI, improved the installation flow, and added a smoother sign-in experience on the portal.";
+    var installLink = document.createElement("a");
+    installLink.style.cssText = "display:inline-block;margin-top:20px;font:700 .95rem 'Plus Jakarta Sans',sans-serif;color:#106A2E;text-decoration:none";
+    installLink.href = "https://portal.cdmconnect.online/pwa-install"
+    installLink.innerHTML = "Install CDM OneServe"
+    modalContent.appendChild(closeBtn);
+    modalContent.appendChild(icon);
+    modalContent.appendChild(title);
+    modalContent.appendChild(text);
+    modalContent.appendChild(installLink);
+    modal.appendChild(modalContent)
+    document.body.appendChild(modal)
+    // Close on close button click
+    closeBtn.addEventListener("click", function () {
+      document.body.removeChild(modal)
+    })
+    // Close on outside click
+    modal.addEventListener("click", function (e) {
+      if (e.target === modal) {
+        document.body.removeChild(modal)
+      }
+    })
+    // Show immediately
+    setTimeout(function () {
+      modal.style.display = "flex"
+    }, 500)
   })();
 
   /* ------------------------------------------------------------------
