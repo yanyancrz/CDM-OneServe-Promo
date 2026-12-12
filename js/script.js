@@ -179,12 +179,25 @@
      5. Update notice alert on page load (shows every day after dismiss)
      ------------------------------------------------------------------ */
   (function () {
-    var dismissedAt = localStorage.getItem("oneserveUpdateDismissedAt");
+    var dismissedAt = null;
+    try { dismissedAt = localStorage.getItem("oneserveUpdateDismissedAt"); } catch (e) {}
+    if (!dismissedAt) {
+      var dismissedCookie = document.cookie.match(/(?:^|; )oneserveUpdateDismissedAt=(\d+)/);
+      dismissedAt = dismissedCookie ? dismissedCookie[1] : null;
+    }
     var now = Date.now();
     var ONE_DAY = 24 * 60 * 60 * 1000;
+    var dismissedTime = dismissedAt ? parseInt(dismissedAt, 10) : 0;
+    var dismissedRecently = dismissedTime > 0 && now >= dismissedTime && now - dismissedTime < ONE_DAY;
+    function rememberDismissal() {
+      var timestamp = String(Date.now());
+      try { localStorage.setItem("oneserveUpdateDismissedAt", timestamp); } catch (e) {}
+      var domain = location.hostname.endsWith("cdmconnect.online") ? "; Domain=.cdmconnect.online" : "";
+      document.cookie = "oneserveUpdateDismissedAt=" + timestamp + "; Max-Age=86400; Path=/; SameSite=Lax; Secure" + domain;
+    }
 
     // Only show if not dismissed within the last 24 hours
-    if (!dismissedAt || now - parseInt(dismissedAt, 10) > ONE_DAY) {
+    if (!dismissedRecently) {
       // Create custom modal
       var modal = document.createElement("div");
       modal.id = "updateModal";
@@ -195,7 +208,7 @@
       closeBtn.type = "button";
       closeBtn.setAttribute("aria-label", "Close update alert");
       closeBtn.style.cssText = "position:absolute;top:7px;right:7px;border:0;background:transparent;font:inherit;font-size:28px;width:42px;height:42px;line-height:1;cursor:pointer;color:#7c3a0e;text-align:center;border-radius:50%;touch-action:manipulation";
-      closeBtn.innerHTML = "×";
+      closeBtn.textContent = "\u00D7";
       closeBtn.addEventListener("mouseover", function () {
         closeBtn.style.background = "#fdcc8c";
       });
@@ -225,13 +238,13 @@
       // Close on close button click - saves to localStorage
       closeBtn.addEventListener("click", function () {
         document.body.removeChild(modal);
-        localStorage.setItem("oneserveUpdateDismissedAt", String(Date.now()));
+        rememberDismissal();
       })
       // Close on outside click - saves to localStorage
       modal.addEventListener("click", function (e) {
         if (e.target === modal) {
           document.body.removeChild(modal);
-          localStorage.setItem("oneserveUpdateDismissedAt", String(Date.now()));
+          rememberDismissal();
         }
       })
       // Show after a short delay
