@@ -188,11 +188,13 @@
       // Create custom modal
       var modal = document.createElement("div");
       modal.id = "updateModal";
-      modal.style.cssText = "position:fixed;z-index:9999;left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;padding:20px";
+      modal.style.cssText = "position:fixed;z-index:9999;inset:0;background:rgba(0,0,0,.68);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box";
       var modalContent = document.createElement("div");
-      modalContent.style.cssText = "background:#fef3e2;border:1px solid #fdcc8c;border-radius:8px;padding:30px 40px;max-width:400px;text-align:center;color:#7c3a0e;box-shadow:0 4px 12px rgba(0,0,0,0.15)";
-      var closeBtn = document.createElement("span");
-      closeBtn.style.cssText = "position:absolute;top:10px;right:15px;font-size:1.5rem;width:32px;height:32px;line-height:32px;cursor:pointer;color:#7c3a0e;text-align:center;border-radius:50%;transition:background 0.2s";
+      modalContent.style.cssText = "position:relative;box-sizing:border-box;width:min(100%,400px);max-height:calc(100dvh - 32px);overflow:auto;background:#fef3e2;border:1px solid #fdcc8c;border-radius:16px;padding:42px 24px 28px;text-align:center;color:#7c3a0e;box-shadow:0 20px 60px rgba(0,0,0,.28)";
+      var closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.setAttribute("aria-label", "Close update alert");
+      closeBtn.style.cssText = "position:absolute;top:7px;right:7px;border:0;background:transparent;font:inherit;font-size:28px;width:42px;height:42px;line-height:1;cursor:pointer;color:#7c3a0e;text-align:center;border-radius:50%;touch-action:manipulation";
       closeBtn.innerHTML = "×";
       closeBtn.addEventListener("mouseover", function () {
         closeBtn.style.background = "#fdcc8c";
@@ -223,13 +225,13 @@
       // Close on close button click - saves to localStorage
       closeBtn.addEventListener("click", function () {
         document.body.removeChild(modal);
-        localStorage.setItem("oneserveUpdateDismissedAt", String(now));
+        localStorage.setItem("oneserveUpdateDismissedAt", String(Date.now()));
       })
       // Close on outside click - saves to localStorage
       modal.addEventListener("click", function (e) {
         if (e.target === modal) {
           document.body.removeChild(modal);
-          localStorage.setItem("oneserveUpdateDismissedAt", String(now));
+          localStorage.setItem("oneserveUpdateDismissedAt", String(Date.now()));
         }
       })
       // Show after a short delay
